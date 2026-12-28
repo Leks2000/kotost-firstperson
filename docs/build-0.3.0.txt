@@ -1,0 +1,44 @@
+Kotost First Person 0.3.0
+Windows x86_64-pc-windows-gnu
+rustc 1.99.1 (58cf8f9c3 2026-10-13)
+cargo-horizon-mod from registry pin ee172b7b26ebc080a62d0914363e5e3c4de68c84
+Horizon 26.4.1 SDK a397caeaceaf33013856fcc42e439022effa5edb
+https://github.com/horizon-rust/horizon/releases/tag/sdk-a397caeaceaf33013856fcc42e439022effa5edb
+Mixins 4b21053b491513f3991272cca1898e39889de06c (no mixin patches)
+SDK archives verified against sdk.json
+66d2429e1c0f868313935ea331c8106044316211a614193b220df1c4171b2832  api-source.tar.xz
+058e8f8545655e8e5f66aa673390dac29756c602982b616def8e6ddaf4c885b2  api-x86_64-pc-windows-gnu.tar.xz
+add9458379a8235bf75210aadde63bbb9e1653fabf5c8382dfba36543bd54bbb  runtime-x86_64-pc-windows-gnu.tar.xz
+
+HORIZON_PREBUILT_SDK points at the extracted api and runtime folders.
+Working directory sdk
+> cargo horizon-mod build
+SDK a397cae (build a397caeaceaf33013856fcc42e439022effa5edb) in .\.horizon/sdk
+Built .\target/horizon-mod\kotost_firstperson.hmod
+Nightly compatibility: portable. Carries forward automatically across Nightlies while the API items it uses stay unchanged. No daily rebuild needed.
+Built native library .\target/horizon-mod/native\a397caeaceaf\kotost_firstperson.dll
+Build log: .\target/horizon-mod/native\a397caeaceaf\build.log
+Exit 0
+
+> cargo horizon-mod check target/horizon-mod/kotost_firstperson.hmod
+kotost_firstperson 0.3.0 (native-mod, format native-1/a397caeaceaf33013856fcc42e439022effa5edb/4b21053b491513f3991272cca1898e39889de06c, for 26.4.1)
+  5018 bytes, SHA-256 8e2dc1b1d30d3fc7da1e074c699648738a1effbe886f37252320a5d452777f65, unsigned
+  native source: unsandboxed; not executed by the registry check. Compile and test against the exact pinned Horizon and Mixins revisions before review.
+Nightly compatibility: portable. Carries forward automatically across Nightlies while the API items it uses stay unchanged. No daily rebuild needed.
+
+> cargo horizon-mod fits target/horizon-mod/kotost_firstperson.hmod --build c666da0ce8ba97d5542e9d321d40f9df10455e29 --build a397caeaceaf33013856fcc42e439022effa5edb
+Kotost First Person:
+c666da0  fits
+a397cae  made for
+
+> ../tests/check.ps1 -Sdk $env:HORIZON_PREBUILT_SDK
+running 4 tests
+test tests::creative_flight_keeps_both_model_arms ... ok
+test tests::other_prone_poses_leave_the_game_in_control ... ok
+test tests::takeoff_and_landing_switch_on_the_same_frame ... ok
+test tests::using_items_keeps_legs_and_avoids_duplicate_items ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+The checks cover the SDK build, package, API compatibility and render decisions.
+The standalone package has not been visually tested in a live game.
